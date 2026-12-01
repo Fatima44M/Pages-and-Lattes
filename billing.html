@@ -318,8 +318,8 @@
 <!-- AngularJS (call the RESTful services) | Author: Dhruvi Mistry -->
 <script>
   // Change this URL if your team's NodeJS server uses a different route.
-  var BILLING_API_URL = "http://localhost:3000/api/billing";
-  angular.module("storefrontApp", [])
+// Send billing details to the NodeJS REST API.
+var BILLING_API_URL = "https://ist256.up.ist.psu.edu:3001/api/billing";  angular.module("storefrontApp", [])
     .controller("BillingController", ["$scope", "$http", function ($scope, $http) {
       $scope.sendBilling = function (billingDocument) {
         $scope.billingSending = true;
