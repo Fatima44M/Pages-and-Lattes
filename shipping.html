@@ -518,7 +518,8 @@
   <!-- jQuery AJAX helper | Author: Sara Mahmood -->
   <script>
     // The NodeJS RESTful API is developed in a later assignment.
-    var SHIPPING_API_URL = "http://localhost:3000/api/shipping";
+    // Send shipping details to the NodeJS REST API.
+var SHIPPING_API_URL = "https://ist256.up.ist.psu.edu:3001/api/shipping";
 
     function sendShipping(doc, $scope) {
       $scope.ajaxMessage = "Sending shipping details...";
@@ -536,12 +537,14 @@
           });
         },
 
-        error: function () {
-          $scope.$applyAsync(function () {
-            $scope.ajaxMessage =
-              "The shipping service is not available yet. The JSON above is what will be sent.";
-          });
-        }
+       error: function (xhr, status, error) {
+  console.error("Shipping AJAX error:", status, error);
+
+  $scope.$applyAsync(function () {
+    $scope.ajaxMessage =
+      "Error saving shipping details. Please try again.";
+  });
+}
       });
     }
   </script>
