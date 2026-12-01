@@ -384,8 +384,9 @@ $("#searchBox").on("keyup input", function () {
 <!-- AJAX (transport the JSON document to a RESTful service) | Author: Sara Mahmood -->
 <script>
   // The NodeJS RESTful API will be built in a later assignment.
-  var CART_API_URL = "http://localhost:3000/api/cart";
-
+// Send shopping cart details to the NodeJS REST API.
+var CART_API_URL = "https://ist256.up.ist.psu.edu:3001/api/cart";
+  
   $("#sendBtn").on("click", function () {
     // Check that the cart is not empty
     if (cart.items.length === 0) {
@@ -418,11 +419,12 @@ $("#searchBox").on("keyup input", function () {
         );
       },
 
-      error: function () {
-        $("#ajaxMsg").text(
-          "The cart service is not available yet (it is built in a later assignment). The JSON above is what will be sent."
-        );
-      }
+      error: function (xhr, status, error) {
+  console.error("Cart AJAX error:", status, error);
+  $("#ajaxMsg").text(
+    "Error saving shopping cart. Please try again."
+  );
+}
     });
   });
 </script>
