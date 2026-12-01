@@ -61,15 +61,16 @@ document.addEventListener("DOMContentLoaded", function () {
     let valid = true;
 
     // Clear previous validation errors.
-    [
-      fullName,
-      email,
-      username,
-      password,
-      confirmPassword
-    ].forEach(function (field) {
-      field.classList.remove("is-invalid");
-    });
+   [
+  fullName,
+  email,
+  username,
+  password,
+  confirmPassword,
+  phone
+].forEach(function (field) {
+  field.classList.remove("is-invalid");
+});
 
     // Validate full name.
     if (fullName.value.trim() === "") {
@@ -105,6 +106,16 @@ document.addEventListener("DOMContentLoaded", function () {
       confirmPassword.classList.add("is-invalid");
       valid = false;
     }
+    // Validate optional phone number.
+const phonePattern = /^(?:\(\d{3}\)|\d{3})[- ]?\d{3}[- ]?\d{4}$/;
+
+if (
+  phone.value.trim() !== "" &&
+  !phonePattern.test(phone.value.trim())
+) {
+  phone.classList.add("is-invalid");
+  valid = false;
+}
 
     // Stop if validation fails.
     if (!valid) {
@@ -121,6 +132,14 @@ document.addEventListener("DOMContentLoaded", function () {
       phone: phone.value.trim(),
       favoriteGenre: favoriteGenre.value
     };
+
+    // Display shopper JSON before sending.
+jsonOutput.style.display = "block";
+jsonOutput.textContent = JSON.stringify(
+  newUser,
+  null,
+  2
+);
 
     // Send shopper data to the HTTPS API.
     try {
