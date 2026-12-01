@@ -303,8 +303,7 @@
         $scope.isSubmittingReturn = true;
         $("#statusMsg").removeClass("text-danger text-success").text("Sending return to the server...");
 
-        $http.post("http://localhost:3000/api/returns", returnDocument, {
-          headers: { "Content-Type": "application/json" }
+$http.post("https://ist256.up.ist.psu.edu:3001/api/returns", returnDocument, {          headers: { "Content-Type": "application/json" }
         }).then(function (response) {
           $("#statusMsg").removeClass("text-danger").addClass("text-success")
             .text((response.data && response.data.message) || "Return submitted successfully.");
@@ -327,7 +326,7 @@
   // Use this function instead of $http.post if your team chooses jQuery AJAX.
   function sendReturnsWithAjax(returnDocument, onSuccess, onError) {
     return $.ajax({
-      url: "http://localhost:3000/api/returns",
+url: "https://ist256.up.ist.psu.edu:3001/api/returns",
       method: "POST",
       contentType: "application/json; charset=utf-8",
       dataType: "json",
