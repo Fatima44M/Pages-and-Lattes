@@ -320,7 +320,7 @@
 <script>
   // Change this URL if your team's NodeJS server uses a different route.
 // Send billing details to the NodeJS REST API.
-var BILLING_API_URL = "https://ist256.up.ist.psu.edu:3001/api/billing";  angular.module("storefrontApp", [])
+var BILLING_API_URL = "https://ist256.up.ist.psu.edu:3001/api/shipping_billing";  angular.module("storefrontApp", [])
     .controller("BillingController", ["$scope", "$http", function ($scope, $http) {
       $scope.sendBilling = function (billingDocument) {
         $scope.billingSending = true;
