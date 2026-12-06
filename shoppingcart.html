@@ -21,6 +21,7 @@
 
   <!-- jQuery (cloud source) | Author: Barsana Acharjoy -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="config.js"></script>
 
   
 <!-- CSS (Page Style and Cosmetics) | Author: Dhruvi Mistry -->
@@ -63,7 +64,7 @@
         padding: 4rem 1rem;
         background:
             linear-gradient(rgba(40,25,20,.45), rgba(40,25,20,.45)),
-            url("https://fatima44m.github.io/Pages-and-Lattes/Pages___Lattes_Main-Hero_Photo.jpg") center/cover;
+            url("Pages___Lattes_Main-Hero_Photo.jpg") center/cover;
     }
 
     .hero h1 {
@@ -183,10 +184,10 @@
 
 <!-- HTML (Page Structure) and Bootstrap classes/layout | Author: Fatima Mohammed -->
 <nav class="site-nav">
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#books">Books</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#hours">Hours</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#contact">Contact</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/signup.html">Sign Up</a>
+  <a href="index.html#books">Books</a>
+  <a href="index.html#hours">Hours</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="signup.html">Sign Up</a>
   <a href="product.html">Products</a>
   <a href="shoppingcart.html" class="active">Shopping Cart</a>
   <a href="shipping.html">Shipping</a>
@@ -253,35 +254,34 @@
 
 <!-- JSON product document collection and cart document | Author: Barsana Acharjoy -->
 <script>
-  var productCollection = { products: [
-    { productId: "P100", productDescription: "House Latte",         productCategory: "Coffee & Espresso", productUnitOfMeasure: "Cup",  productPrice: 4.50,  productWeight: null },
-    { productId: "P101", productDescription: "Cappuccino",          productCategory: "Coffee & Espresso", productUnitOfMeasure: "Cup",  productPrice: 4.25,  productWeight: null },
-    { productId: "P102", productDescription: "Chai Tea Latte",      productCategory: "Tea & Other Drinks", productUnitOfMeasure: "Cup", productPrice: 4.75,  productWeight: null },
-    { productId: "P200", productDescription: "Butter Croissant",    productCategory: "Bakery",            productUnitOfMeasure: "Each", productPrice: 3.25,  productWeight: 0.25 },
-    { productId: "P201", productDescription: "Blueberry Muffin",    productCategory: "Bakery",            productUnitOfMeasure: "Each", productPrice: 3.50,  productWeight: 0.30 },
-    { productId: "P300", productDescription: "Used Paperback Novel", productCategory: "Books",            productUnitOfMeasure: "Each", productPrice: 8.00,  productWeight: 0.60 },
-    { productId: "P301", productDescription: "Cookbook: Cafe Baking", productCategory: "Books",           productUnitOfMeasure: "Each", productPrice: 18.99, productWeight: 1.40 },
-    { productId: "P400", productDescription: "Pages & Lattes Mug",  productCategory: "Merchandise",       productUnitOfMeasure: "Each", productPrice: 12.00, productWeight: 0.90 }
-  ] };
+  var FALLBACK_PRODUCTS = [
+    { productId: "P100", productDescription: "House Latte",           productCategory: "Coffee & Espresso",  productUnitOfMeasure: "Cup",  productPrice: 4.50,  productWeight: null },
+    { productId: "P101", productDescription: "Cappuccino",            productCategory: "Coffee & Espresso",  productUnitOfMeasure: "Cup",  productPrice: 4.25,  productWeight: null },
+    { productId: "P102", productDescription: "Chai Tea Latte",        productCategory: "Tea & Other Drinks", productUnitOfMeasure: "Cup",  productPrice: 4.75,  productWeight: null },
+    { productId: "P200", productDescription: "Butter Croissant",      productCategory: "Bakery",             productUnitOfMeasure: "Each", productPrice: 3.25,  productWeight: 0.25 },
+    { productId: "P201", productDescription: "Blueberry Muffin",      productCategory: "Bakery",             productUnitOfMeasure: "Each", productPrice: 3.50,  productWeight: 0.30 },
+    { productId: "P300", productDescription: "Used Paperback Novel",  productCategory: "Books",              productUnitOfMeasure: "Each", productPrice: 8.00,  productWeight: 0.60 },
+    { productId: "P301", productDescription: "Cookbook: Cafe Baking", productCategory: "Books",              productUnitOfMeasure: "Each", productPrice: 18.99, productWeight: 1.40 },
+    { productId: "P400", productDescription: "Pages & Lattes Mug",    productCategory: "Merchandise",        productUnitOfMeasure: "Each", productPrice: 12.00, productWeight: 0.90 }
+  ];
 
-  // The shopping cart JSON document
-  var cart = { cartId: "CART-" + Date.now(), items: [], cartTotal: "0.00" };
+  var productCollection = { products: FALLBACK_PRODUCTS.slice() };
+  var cart = { cartId: "CART-" + Date.now(), items: [], cartTotal: 0 };
 </script>
 
 <!-- JavaScript (page behaviors and field integrity checks) | Author: Sara Mahmood -->
 <script>
   function money(n) { return "$" + Number(n).toFixed(2); }
-
-  // Quantity must be a whole number from 1 to 99
   function validQty(q) { return /^\d+$/.test(String(q)) && Number(q) >= 1 && Number(q) <= 99; }
 
   function recalc() {
     var total = 0;
     $.each(cart.items, function (i, it) {
-      it.lineTotal = (it.unitPrice * it.quantity).toFixed(2);
-      total += it.unitPrice * it.quantity;
+      it.unitPrice = Number(it.unitPrice);
+      it.lineTotal = Number((it.unitPrice * it.quantity).toFixed(2));
+      total += it.lineTotal;
     });
-    cart.cartTotal = total.toFixed(2);
+    cart.cartTotal = Number(total.toFixed(2));
   }
 
   function renderCart() {
@@ -308,8 +308,14 @@
       if (existing.quantity < 99) existing.quantity++;
     } else {
       var p = $.grep(productCollection.products, function (x) { return x.productId === id; })[0];
-      cart.items.push({ productId: p.productId, productDescription: p.productDescription,
-                        unitPrice: p.productPrice, quantity: 1, lineTotal: p.productPrice.toFixed(2) });
+      var price = Number(p.productPrice);
+      cart.items.push({
+        productId: p.productId,
+        productDescription: p.productDescription,
+        unitPrice: price,
+        quantity: 1,
+        lineTotal: price
+      });
     }
     $("#cartMsg, #ajaxMsg").text("");
     renderCart();
@@ -335,14 +341,16 @@
   });
 
   $("#emptyBtn").on("click", function () {
-    cart.items = [];
+    cart = { cartId: "CART-" + Date.now(), items: [], cartTotal: 0 };
     $("#cartMsg, #ajaxMsg").text("");
     renderCart();
   });
 </script>
 
-<!-- jQuery (search the product document collection) | Author: Barsana Acharjoy -->
+<!-- jQuery (load & search product collection from MongoDB) | Author: Barsana Acharjoy -->
 <script>
+  var PRODUCTS_API_URL = (window.API_BASE || "https://ist256.up.ist.psu.edu:3001/api/") + "products";
+
   function renderCatalog(list) {
     var $b = $("#catalogBody").empty();
     $.each(list, function (i, p) {
@@ -353,79 +361,98 @@
     $("#searchMsg").text(list.length + " product(s) shown.");
   }
 
- 
-$("#searchBox").on("keyup input", function () {
-  var term = $(this).val().trim().toLowerCase();
-
-  var results = $.grep(productCollection.products, function (p) {
-    return (
-      p.productId + " " +
-      p.productDescription + " " +
-      p.productCategory
-    ).toLowerCase().indexOf(term) !== -1;
-  });
-
-  renderCatalog(results);
-
-  if (results.length === 0) {
-    $("#searchMsg").text("No products found. Try another search.");
+  function loadProductsFromServer() {
+    $.ajax({
+      url: PRODUCTS_API_URL,
+      type: "GET",
+      dataType: "json",
+      success: function (docs) {
+        if (Array.isArray(docs) && docs.length > 0) {
+          productCollection.products = docs.map(function (d) {
+            d.productPrice = Number(d.productPrice);
+            return d;
+          });
+        }
+        renderCatalog(productCollection.products);
+      },
+      error: function () {
+        renderCatalog(productCollection.products);
+        $("#searchMsg").text(productCollection.products.length + " fallback product(s) shown (API offline).");
+      }
+    });
   }
-});
 
+  $("#searchBox").on("keyup input", function () {
+    var term = $(this).val().trim().toLowerCase();
+    var results = $.grep(productCollection.products, function (p) {
+      return (p.productId + " " + p.productDescription + " " + p.productCategory).toLowerCase().indexOf(term) !== -1;
+    });
+    renderCatalog(results);
+    if (results.length === 0) {
+      $("#searchMsg").text("No products found. Try another search.");
+    }
+  });
 
   $("#clearSearch").on("click", function () {
     $("#searchBox").val("");
     renderCatalog(productCollection.products);
   });
 
-  $(function () { renderCatalog(productCollection.products); renderCart(); });
+  $(function () {
+    loadProductsFromServer();
+    renderCart();
+  });
 </script>
 
-
-<!-- AJAX (transport the JSON document to a RESTful service) | Author: Sara Mahmood -->
+<!-- AJAX (POST new cart first, PUT updates to existing cart) | Author: Sara Mahmood -->
 <script>
-  // The NodeJS RESTful API will be built in a later assignment.
-// Send shopping cart details to the NodeJS REST API.
-var CART_API_URL = "https://ist256.up.ist.psu.edu:3001/api/shoppingcart";
-  
+  var CART_API_URL = (window.API_BASE || "https://ist256.up.ist.psu.edu:3001/api/") + "shoppingcart";
+
   $("#sendBtn").on("click", function () {
-    // Check that the cart is not empty
     if (cart.items.length === 0) {
       $("#cartMsg").text("Add at least one product before submitting.");
       return;
     }
 
-    // Extra validation: check every cart item's quantity
     var quantitiesValid = cart.items.every(function (item) {
       return validQty(item.quantity);
     });
-
     if (!quantitiesValid) {
       $("#cartMsg").text("Every item must have a quantity from 1 to 99.");
       return;
     }
 
+    recalc();
     $("#cartMsg").text("");
     $("#ajaxMsg").text("Sending cart...");
 
-    $.ajax({
-      url: CART_API_URL,
-      type: "POST",
-      contentType: "application/json",
-      data: JSON.stringify(cart),
+    var updating = !!cart._id;
+    var payload = {
+      cartId: cart.cartId,
+      cartTotal: cart.cartTotal,
+      items: cart.items
+    };
 
+    $.ajax({
+      url: updating ? CART_API_URL + "/" + cart._id : CART_API_URL,
+      type: updating ? "PUT" : "POST",
+      contentType: "application/json",
+      dataType: "json",
+      data: JSON.stringify(payload),
       success: function (response) {
+        if (!updating && response && response.id) {
+          cart._id = response.id;
+        }
+        $("#jsonOutput").text(JSON.stringify(cart, null, 2));
         $("#ajaxMsg").text(
-          "Cart sent. Service replied: " + JSON.stringify(response)
+          (updating ? "Cart updated" : "Cart created") + ". Service replied: " + JSON.stringify(response)
         );
       },
-
       error: function (xhr, status, error) {
-  console.error("Cart AJAX error:", status, error);
-  $("#ajaxMsg").text(
-    "Error saving shopping cart. Please try again."
-  );
-}
+        console.error("Cart AJAX error:", status, error);
+        var msg = (xhr.responseJSON && xhr.responseJSON.error) || "Error saving shopping cart. Please try again.";
+        $("#ajaxMsg").text(msg);
+      }
     });
   });
 </script>
