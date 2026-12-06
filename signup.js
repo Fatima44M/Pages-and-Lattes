@@ -1,4 +1,3 @@
-
 /*
   Pages & Lattes - Signup Form
   Validates form inputs, displays shopper JSON,
@@ -11,8 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const STORAGE_KEY = "pagesAndLattesShoppers";
 
-  const API_URL =
-    "https://ist256.up.ist.psu.edu:3001/api/shopper";
+  const API_URL = (window.API_BASE || "https://ist256.up.ist.psu.edu:3001/api/") + "shopper";
 
   // Retrieve saved shoppers without passwords.
   function getCollection() {
@@ -151,9 +149,10 @@ jsonOutput.textContent = JSON.stringify(
         body: JSON.stringify(newUser)
       });
 
+      const resData = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(
-          "Server returned HTTP " + response.status
+          resData.error || ("Server returned HTTP " + response.status)
         );
       }
 
@@ -183,8 +182,7 @@ jsonOutput.textContent = JSON.stringify(
       );
 
       alert(
-        "Unable to save signup information. " +
-        "Please try again."
+        "Unable to save signup information: " + error.message
       );
     }
   });
