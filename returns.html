@@ -26,6 +26,7 @@
 
   <!-- AngularJS (cloud source) | Author: Dhruvi Mistry -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="config.js"></script>
 
   <!-- CSS (Page Style and Cosmetics) | Author: Dhruvi Mistry -->
   <style>
@@ -36,7 +37,7 @@
     .site-nav a:hover, .site-nav a.active { color: var(--rose); }
     .hero { text-align: center; color: #fff; padding: 4rem 1rem;
             background: linear-gradient(rgba(40,25,20,.45), rgba(40,25,20,.45)),
-                        url("https://fatima44m.github.io/Pages-and-Lattes/Pages___Lattes_Main-Hero_Photo.jpg") center/cover; }
+                        url("Pages___Lattes_Main-Hero_Photo.jpg") center/cover; }
     .hero h1 { font-weight: 700; font-size: 3rem; margin: 0; }
     .hero p { font-style: italic; font-size: 1.25rem; margin: .5rem 0 0; }
     .section-title { text-align: center; color: var(--rose); font-weight: 700; margin: 2.5rem 0 0; }
@@ -53,10 +54,10 @@
 
 <!-- HTML (Page Structure) and Bootstrap classes/layout | Author: Fatima Mohammed -->
 <nav class="site-nav">
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#books">Books</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#hours">Hours</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/#contact">Contact</a>
-  <a href="https://fatima44m.github.io/Pages-and-Lattes/signup.html">Sign Up</a>
+  <a href="index.html#books">Books</a>
+  <a href="index.html#hours">Hours</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="signup.html">Sign Up</a>
   <a href="product.html">Products</a>
   <a href="shoppingcart.html">Shopping Cart</a>
   <a href="shipping.html">Shipping</a>
@@ -304,7 +305,7 @@
         $scope.isSubmittingReturn = true;
         $("#statusMsg").removeClass("text-danger text-success").text("Sending return to the server...");
 
-$http.post("https://ist256.up.ist.psu.edu:3001/api/returns", returnDocument, {          headers: { "Content-Type": "application/json" }
+$http.post(((window.API_BASE || "https://ist256.up.ist.psu.edu:3001/api/") + "returns"), returnDocument, {          headers: { "Content-Type": "application/json" }
         }).then(function (response) {
           $("#statusMsg").removeClass("text-danger").addClass("text-success")
             .text((response.data && response.data.message) || "Return submitted successfully.");
@@ -327,7 +328,7 @@ $http.post("https://ist256.up.ist.psu.edu:3001/api/returns", returnDocument, {  
   // Use this function instead of $http.post if your team chooses jQuery AJAX.
   function sendReturnsWithAjax(returnDocument, onSuccess, onError) {
     return $.ajax({
-url: "https://ist256.up.ist.psu.edu:3001/api/returns",
+url: ((window.API_BASE || "https://ist256.up.ist.psu.edu:3001/api/") + "returns"),
       method: "POST",
       contentType: "application/json; charset=utf-8",
       dataType: "json",
